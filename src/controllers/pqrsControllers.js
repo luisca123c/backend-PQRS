@@ -3,7 +3,7 @@ import {GetPqrs, GetPqrsById, CreatePqrs, UpdatePqrsById, DeletePqrsById} from '
 export const getAllPqrs = async (req, res) => {
     try {
         const PQRS = await GetPqrs();
-        res.status(PQRS.status).json(PQRS.message);
+        res.status(PQRS.status).json(PQRS);
     }
     catch (error) {
         res.status(500).json({
@@ -16,7 +16,7 @@ export const getPqrsById = async (req, res) => {
     try {
         const { id } = req.params;
         const PQRS = await GetPqrsById(id);
-        res.status(PQRS.status).json(PQRS.message);
+        res.status(PQRS.status).json(PQRS);
     }
     catch (error) {
         res.status(500).json({
@@ -29,7 +29,7 @@ export const createPqrs = async (req, res) => {
     try {
         const { title, description } = req.body;
         const PQRS = await CreatePqrs(title, description);
-        res.status(PQRS.status).json(PQRS.message);
+        res.status(PQRS.status).json(PQRS);
     }
     catch (error) {
         res.status(500).json({
@@ -43,7 +43,7 @@ export const updatePqrsById = async (req, res) => {
         const { id } = req.params;
         const { title, description } = req.body;
         const PQRS = await UpdatePqrsById(id, title, description);
-        res.status(PQRS.status).json(PQRS.message);
+        res.status(PQRS.status).json(PQRS);
     }
     catch (error) {
         res.status(500).json({
@@ -56,7 +56,7 @@ export const deletePqrsById = async (req, res) => {
     try {
         const { id } = req.params;
         const PQRS = await DeletePqrsById(id);
-        res.status(PQRS.status).json(PQRS.message);
+        res.status(PQRS.status).json(PQRS);
     }
     catch (error) {
         res.status(500).json({
